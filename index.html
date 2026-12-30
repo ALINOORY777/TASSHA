@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2a160d"><title>طشة رمي الودع</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:"Noto Naskh Arabic","Noto Sans Arabic",Tahoma,sans-serif}
+body{min-height:100vh;color:#fff;background:linear-gradient(160deg,#2a0a4a,#7b1fa2 40%,#e91e63 75%,#ff9800);background-attachment:fixed}
+main{max-width:480px;margin:auto;padding:14px 14px 90px}
+h1{text-align:center;color:#ffe04a;font-size:2.1rem;text-shadow:0 3px 0 #6a0f49}
+.sub{text-align:center;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.chips button{border:2px solid #fff6;background:#0003;color:#fff;border-radius:20px;padding:7px 13px;font-size:1rem}
+.chips button.on{background:#ffd600;color:#4a0d5c;border-color:#fff;font-weight:700}
+#mat{position:relative;width:min(100%,400px);aspect-ratio:1;margin:8px auto;border-radius:50%;overflow:hidden;
+background:radial-gradient(circle,#00897b 0 42%,#ffd600 43% 45%,#d81b60 46% 57%,#00bcd4 58% 60%,#4527a0 61%);border:7px solid #ffd600;box-shadow:0 10px 30px #0007}
+.it{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);transition:left .8s,top .8s,transform .8s cubic-bezier(.2,.8,.3,1.2)}
+.it img{display:block;width:100%;filter:drop-shadow(5px 7px 4px #000a)}
+.tk{font-size:1.9rem;filter:drop-shadow(0 3px 2px #0008)}
+.big{display:block;width:100%;border:0;border-radius:30px;padding:15px;font-size:1.3rem;font-weight:700;color:#4a0d5c;background:linear-gradient(90deg,#ffea00,#ffab00);box-shadow:0 5px 0 #a85d00}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 #a85d00}
+.card{background:#fff;color:#35104a;border-radius:18px;padding:13px 15px;margin-top:12px;line-height:1.8;border-right:9px solid var(--c,#e91e63)}
+.card h3{color:var(--c,#e91e63);font-size:1.1rem}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#2a0a4a;border-top:3px solid #ffd600;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:0;border:0;color:#fff;padding:9px;font-size:.95rem}
+nav button.on{color:#ffd600;font-weight:700}
+section{display:none}section.on{display:block}
+.note{text-align:center;font-size:.85rem;margin-top:14px;opacity:.9}
+body{background:#1d100b radial-gradient(circle at 50% 0,#5a3320,#1d100b 75%);background-attachment:fixed}
+h1{color:#f0c86a;text-shadow:0 2px 4px #000}
+#mat{background:url(cloth.jpg) center/cover;border:10px solid #6b4321;box-shadow:0 0 0 3px #d4a63c,inset 0 0 40px #000a,0 14px 30px #000b}
+.tk{font-size:1.5rem;width:2.5rem;height:2.5rem;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#ffeeb8,#c9952f 55%,#6e4a12);box-shadow:4px 6px 8px #000a;filter:none}
+.card{background:#f6ead0;color:#2e1a0e}
+.big{background:linear-gradient(#f3d27a,#b8862c);box-shadow:0 5px 0 #6b4a12}
+nav{background:#241209;border-color:#b8862c}
+main{max-width:520px;padding-inline:8px}
+#stage{display:flex;gap:8px;align-items:center;margin:8px 0 12px;scroll-margin-top:8px}
+#mat{flex:1 1 0;min-width:0;width:auto;margin:0;border-width:7px}
+#side{width:42%;max-width:200px;background:#f6ead0;color:#2e1a0e;border:2px solid #d4a63c;border-radius:14px;padding:8px}
+#side h3{font-size:1rem;text-align:center;color:#8a1626}
+#side p{text-align:center;font-size:.95rem}
+.sym{border-top:1px solid #c9a45a;padding:6px 0}
+.sym b{display:block;font-size:1.05rem}
+.sym span{display:block;font-size:.95rem;line-height:1.55}
+.tk{font-size:1rem;width:1.7rem;height:1.7rem}
+#stage{display:block}#mat{width:min(100%,400px);margin:auto}
+.it{transition:left .8s,top .8s,opacity .6s,transform .8s cubic-bezier(.2,.8,.3,1.2)}
+#home{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44%;aspect-ratio:1;border-radius:50%;border:3px double #e8bd55;background:#fff2;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#ffe9ae}
+#home span{font-size:1.4rem}
+.tk{width:17%;aspect-ratio:1;height:auto;border:0;background:url(disc.png) center/cover;font-size:1.75rem;cursor:pointer;z-index:2;padding:0;color:#000}
+.tk[hidden]{display:none}
+.tk.sel{filter:drop-shadow(0 0 9px #ffd75e)}
+#hint{background:#fbf8f0;color:#2e1a0e;border:3px solid #d4a63c;border-radius:16px;padding:10px 14px;text-align:center;font-size:1.1rem;line-height:1.8;margin-bottom:12px}
+#more{display:block;margin:14px auto 0;background:none;border:2px solid #d4a63c;color:#f0c86a;border-radius:20px;padding:8px 18px;font-size:1rem}
+#more[hidden]{display:none}
+main{padding-inline:8px}
+#stage{display:flex;gap:8px;align-items:center}
+#mat{flex:1 1 0;min-width:0;width:auto;margin:0;border-width:6px}
+#side{width:43%;max-width:210px;height:320px;overflow-y:auto;background:#f6ead0;color:#2e1a0e;border:2px solid #d4a63c;border-radius:14px;padding:8px}
+#side h3{font-size:1rem;text-align:center;color:#8a1626}
+#wait{text-align:center;margin-top:20px}
+#side .card{background:none;border:0;border-top:1px solid #c9a45a;border-radius:0;box-shadow:none;margin:6px 0 0;padding:6px 0 0;font-size:.95rem;line-height:1.7}
+#side .card h3{text-align:right;font-size:.98rem}
+#home{justify-content:flex-start;padding-top:3%}#home span{font-size:1.1rem}#home b{font-size:.85rem}
+.tk{font-size:1.25rem;width:19%}
+</style></head><body><main>
+<section id="p1" class="on">
+<h1>طشة رمي الودع</h1><p class="sub">انوِ بقلبك، اختر بابك، ثم ارمِ الودع</p>
+<div class="chips" id="cats"></div>
+<div id="stage"><aside id="side" aria-live="polite"><h3>التفسير الكامل</h3><p id="wait">ارمِ الودع ليظهر هنا</p><div id="out" hidden></div></aside><div id="mat"><div id="home"><span>🏠</span><b>البيت</b></div></div></div>
+<div id="hint" aria-live="polite">ارمِ الودع، ثم اضغط على أي رمز</div>
+<button class="big" id="go">ارمِ الودع ✨</button>
+
+<p class="note">للتسلية وإحياء التراث فقط، ولا يعلم الغيب إلا الله.</p>
+</section>
+<section id="p2"><h1>دليل الرموز</h1><div id="guide"></div></section>
+<section id="p3"><h1>قراءاتي</h1><div id="hist"></div></section>
+</main>
+<nav><button class="on" data-p="p1">🐚 الطشّة</button><button data-p="p2">📖 الرموز</button><button data-p="p3">🕰️ قراءاتي</button></nav>
+<script>
+const $=s=>document.querySelector(s),R=n=>Math.floor(Math.random()*n),pick=a=>a[R(a.length)];
+const CATS={"❤️ المحبة":["قلبٌ يذكرك أكثر مما تظن.","كلمة صادقة تذيب جفاءً قديماً.","لا تستعجل، فالمودة التي تأتي على مهل تبقى.","عتبٌ صغير يعقبه صفاء.","من يهتم بك يظهر بأفعاله لا بكلامه.","فرحة تجمعك بمن تحب على مائدة واحدة.","افتح باب الحوار، فالظنون تكبر في الصمت.","إعجاب هادئ يقترب منك بحياء.","سلامٌ من شخص ظننته نسيك.","المحبة تحتاج سقياً، فاسأل أولاً.","نظرة رضا تعيد الدفء.","لا تقس قلبك على موقف واحد.","هدية بسيطة تفعل الكثير.","صديق قديم يعود بودّه.","وضوحك يريح من أمامك.","قلبك يستحق من يقدّره.","رسالة شوق لم تُرسل بعد.","الغيرة الزائدة تُتعب القلب.","من ودّك يسأل عنك.","صفحة جديدة مع قلب قديم."],
+"💍 الزواج":["نصيب يقترب بهدوء.","طارق على الباب بنية طيبة.","استخر وشاور قبل الجواب.","توافق الطبع أهم من المظهر.","فرحة تجمع عائلتين.","كلام جدّي بعد طول تردد.","من يريدك يأتِ من الباب.","خطوبة يسبقها تعارف كريم.","تفاهم يكبر مع الأيام.","لا تقبل تحت ضغط أحد.","بيت يُبنى على الاحترام.","زغاريد قريبة من دارك.","اسأل عن الخلق قبل المال.","صبرك يأتيك بمن يناسبك.","المتزوج يجد دفئاً يتجدّد.","خلاف زوجي صغير يذيبه الحوار."],
+"💰 الرزق":["رزق من باب لم تحسب له حساباً.","تعبك الماضي يبدأ بالإثمار.","احفظ القرش قبل أن تنفقه.","فكرة بسيطة قد تصير مورداً طيباً.","شراكة تحتاج إلى ورقة مكتوبة قبل الثقة.","دَينٌ أو حقٌّ يقترب من العودة.","مهارة في يدك تستحق أن تعرضها على الناس.","بركة في القليل إن أحسنت تدبيره.","باب صغير اليوم يتّسع غداً.","عرضٌ يستحق الدراسة بهدوء.","رتّب حساباتك تجد فسحة.","زبون أو معرفة تجلب خيراً.","لا تضع مالك كله في سلّة واحدة.","إتقانك يجلب لك الطلب.","مكافأة على صبر طويل.","اطرق الباب مرة أخرى.","موسم خير لمن يستعد له.","خبرة قديمة تنفعك الآن.","لا تقترض بلا حاجة.","يد معينة تفتح لك باباً."],
+"✈️ السفر":["طريق مفتوح ورفقة طيبة.","خبر من بعيد يفرحك.","غائب يحنّ إلى الرجوع.","رحلة قصيرة تغيّر مزاجك.","جهّز أوراقك مبكراً ولا تتركها للآخر.","تأجيل بسيط فيه خير.","لقاء على الطريق يبقى في الذاكرة.","مكان جديد يفتح لك باباً.","دعوة إلى مكان تحبه.","مشوار قصير فيه فائدة.","صورة قديمة تحرّك الشوق.","راجع موعدك قبل الخروج.","صحبة الطريق أهم من الطريق.","عودة محمودة بعد غياب.","نزهة تزيل الهمّ.","وجهة لم تخطر ببالك.","حقيبة تُجهَّز على عجل.","اسم مدينة يتكرر أمامك.","رفيق سفر خفيف الظل.","سلامة في الذهاب والإياب."],
+"🏠 الأهل":["لمّة حلوة قريبة في الدار.","كبير في العائلة ينتظر سؤالك.","خلاف ينتهي بكلمة طيبة منك.","بشارة تدخل البيت.","ضيف عزيز على الباب.","صغير في العائلة يملأ الدار ضحكاً.","تغيير في ترتيب البيت يجلب الراحة.","سرّ عائلي صغير احفظه.","سفرة تجمع المتفرقين.","دعاء أمّ أو كبير يسبقك.","أخ أو أخت يحتاج سندك.","مناسبة تقرّب القلوب.","صبرك على أهلك يُثمر.","خبر من قريب بعيد.","هدوء يعود إلى الدار.","ذكرى تضحككم معاً.","وليمة على شرف أحدكم.","كلمة شكر يحتاجها والدك أو والدتك.","زيارة بعد قطيعة.","أسرتك سندك الأول."],
+"🎓 العمل والدراسة":["اجتهادك مرئيّ وإن لم يقل لك أحد.","فرصة تحتاج جرأة منك.","ابدأ بالأصعب ترتَح.","زميل يصير سنداً.","امتحان أو مقابلة تمرّ بخير مع التحضير.","خبر عن ترقية أو قبول يستحق الانتظار.","لا تقارن خطوتك بخطوة غيرك.","مشروع مؤجل يطلب أن تُتمّه.","كلمة ثناء تأتيك قريباً.","رتّب أولوياتك قبل التعب.","معلّم أو مدير ينفعك برأيه.","دورة أو مهارة جديدة تفتح لك.","خطأ صغير يعلّمك الكثير.","إنجاز يسرّك قبل نهاية الشهر.","اسأل ولا تخجل.","استرح قليلاً ثم أكمل.","خطة مكتوبة تختصر الطريق.","اسمك يُذكر بخير.","نقلة إلى مكان أنسب.","تعلّم من منافسك."]};
+const COUNT=[["الودع كله مقلوب","سكون قبل الفرج؛ لا تستعجل اليوم."],["ودعة واحدة مفتوحة","باب واحد يكفي، ركّز على أمر واحد."],["ودعتان مفتوحتان","اثنان يتفقان: صلح أو شراكة."],["ثلاث مفتوحة","خبر طيب يأتيك قريباً."],["أربع مفتوحة","أساس ثابت، وصبرك في محله."],["الودع كله مفتوح","طشّة مباركة! بشارة وصدر منشرح."]];
+const COUNT2=[["الصبر اليوم أنفع من الحركة.", "انتظر، فالصورة لم تكتمل."], ["خطوة واحدة صحيحة تكفي.", "ابدأ بالأهم ودع الباقي."], ["رأيان يلتقيان على خير.", "رفيق يشاركك الأمر."], ["بشارة صغيرة في الطريق.", "ثلاثة أيام قد تحمل جديداً."], ["أرضك ثابتة فابنِ عليها.", "ما تعبت فيه يستقر."], ["صدرك ينشرح ووجهك يضيء.", "أبواب كثيرة تنفتح معاً."]];
+const PAT={lone:["🚶 ودعة منفردة","غائب أو مسافر يخطر ببالك وأنت في باله."],pair:["💞 ودعتان متلاصقتان","لقاء أو صلح أو خطوة نحو ارتباط."],heap:["🌀 ودع متراكم","هموم متزاحمة أو قيل وقال؛ فرّقها واحدة واحدة."],line:["🛤️ صفّ ممتد","طريق ينفتح أو معاملة تسير."],center:["🎯 ودع في القلب","ما نويت عليه حاضر وقريب."],edge:["🌅 ودع على الأطراف","الأمر يحتاج وقتاً، وهو آتٍ من بعيد."]};
+const TOK=[["✈️", "السفر", "طريق ينفتح، وخبر عن رحلة أو انتقال"], ["💔", "الطلاق", "فراق أو انفصال يدور الحديث عنه، والحوار قد يغيّر الحال"], ["👶", "الولادة", "بشارة وبداية جديدة"], ["⚰️", "الموت", "نهاية مرحلة وبداية أخرى، لا موت إنسان"], ["⛓️", "السجن", "قيد أو ضيق يعقبه انفراج"], ["🏛️", "دوائر حكومية", "معاملة تحتاج متابعة وأوراقاً كاملة"], ["❤️", "المحبة", "قلب صادق يميل إليك"], ["😠", "الكره", "نفور من شخص، فابتعد عن الجدال"], ["🐍", "الحقد", "من يضمر لك ضيقاً، فاحذر دون ظلم أحد"], ["🖤", "العزاء", "مواساة وواجب يجمع الأهل"], ["🪦", "الميت", "ذكرى عزيز، أكثر له من الدعاء"], ["🦊", "الحيلة", "من يراوغ في الكلام، دقّق قبل أن توقّع"], ["🏥", "المستشفى", "زيارة مريض أو فحص لا تؤجّله"], ["🧕", "امرأة شريفة", "امرأة صالحة تنصحك وتسندك"], ["🎭", "امرأة فاسدة", "امرأة ذات وجهين، لا تأتمنها على سرّك"], ["👻", "الجن", "وساوس ومخاوف، اطردها بالذكر والطمأنينة"], ["👼", "الملاك", "حفظ ورحمة ولطف خفيّ"], ["🛣️", "الطريق", "درب ممتد وخطوة قادمة"], ["🚗", "السيارة", "تنقّل أو مشوار مهم"], ["🪙", "الرزق", "خير يصلك من سعيك"], ["📉", "الخسارة", "احذر صرفاً أو صفقة متعجّلة"], ["🌵", "العقم", "تعثّر وتأخّر في أمر ترجوه، والطبيب هو المرجع في الصحة"], ["🪄", "السحر", "حيرة وتعطيل، تحصّن ولا تتّهم أحداً"], ["🧿", "الحسد", "عين على نعمتك، فاكتمها"], ["💰", "الربح", "مكسب من عمل أو تجارة"], ["📿", "رجل دين", "نصيحة حكيمة ودعاء"], ["🤵", "رجل هيبة", "صاحب شأن يعينك في أمرك"], ["🕊️", "الخير", "أمر طيب مقبل"], ["🌪️", "الشر", "أذى محتمل، تجنّب مواضع الخلاف"], ["👄", "الفم", "كلام الناس، فاحفظ لسانك"], ["🪢", "الضيق", "كربة مؤقتة"], ["🌈", "الانفراج", "باب يُفتح بعد طول انتظار"], ["🤒", "المرض", "تعب يطلب الراحة، وراجع الطبيب إن شكوت"], ["💪", "الصحة", "عافية ونشاط"], ["💘", "العشق", "شوق يشغل البال"], ["💐", "الخطوبة", "طلب وقبول قريب"], ["💍", "الزواج", "عهد ولمّة فرح"], ["🔑", "المفتاح", "حلّ لمسألة مغلقة"], ["🚪", "الباب", "فرصة تنتظر أن تطرقها"], ["✉️", "المكتوب", "رسالة أو اتصال"], ["📱", "الاتصال", "صوت طالت غيبته"], ["🎁", "الهدية", "مفاجأة سارّة"], ["🏡", "الدار", "استقرار، أو سكن جديد"], ["🏗️", "البناء", "مشروع يكبر على مهل"], ["⚖️", "المحكمة", "حقّ يُطلب بالصبر والبيّنة"], ["👮", "صاحب سلطة", "التزم النظام ولا تتهاون"], ["📜", "الشهادة", "نجاح في دراسة أو امتحان"], ["💼", "الوظيفة", "عمل أو منصب جديد"], ["🤝", "الصلح", "خصومة تنتهي"], ["🗡️", "الغدر", "انتبه ممّن تأمنه"], ["😢", "الدموع", "حزن يغسله الوقت"], ["🎉", "الفرح", "مناسبة سعيدة"], ["🧳", "الغائب", "عودة أو خبر منه"], ["👵", "العجوز", "خبرة ودعوة مقبولة"], ["👦", "الولد", "همّة وفرح في البيت"], ["👧", "البنت", "رقّة وبشارة حلوة"], ["🐪", "الجمل", "صبر يُثمر"], ["🐎", "الحصان", "همّة وتقدّم سريع"], ["🐟", "السمكة", "رزق وفير"], ["🐕", "الكلب", "صديق وفيّ"], ["🐈‍⬛", "القط الأسود", "خصم متخفٍّ"], ["🦅", "الصقر", "عزّ ورفعة"], ["🕷️", "العنكبوت", "مكيدة صغيرة تنكشف"], ["🌴", "النخلة", "خير ثابت وأصل طيب"], ["🌙", "الهلال", "أمر يتمّ خلال شهر"], ["☀️", "الشمس", "وضوح ونجاح"], ["⭐", "النجمة", "حظ يلمع"], ["🌧️", "المطر", "رحمة وفرج"], ["🌊", "البحر", "أمر واسع، لا تخض فيه بلا تدبير"], ["🔥", "النار", "غضب، فأطفئه بالحِلم"], ["🕯️", "الشمعة", "هداية بعد حيرة"], ["⏳", "الانتظار", "كل شيء بوقته"], ["🪞", "المرآة", "راجع نفسك أولاً"], ["🗝️", "السر", "خفيّ ينكشف"], ["🌺", "التوفيق", "خطواتك تصيب موضعها"], ["🦁", "الشجاعة", "موقف يحتاج قوة قلبك"], ["🦌", "الغزال", "حُسن ولطف يلفت النظر"], ["🦢", "الوزة", "وفاء بين اثنين"], ["🦚", "الطاووس", "مظهر جميل، فلا تغترّ به"], ["🦉", "البومة", "حكمة في سهر وتفكير"], ["🐢", "السلحفاة", "بطء فيه سلامة"], ["🐇", "الأرنب", "فرصة سريعة لا تنتظر"], ["🐑", "الخروف", "طيبة ونذر يُوفى"], ["🐄", "البقرة", "سنة خير ووفرة"], ["🐓", "الديك", "خبر مع الصباح"], ["🦋", "الفراشة", "تحوّل جميل"], ["🐜", "النملة", "ادّخار ومثابرة"], ["🦂", "العقرب", "كلمة لاذعة، لا تردّها"], ["🐺", "الذئب", "طامع قريب، كن يقظاً"], ["🐘", "الفيل", "أمر كبير يأتي بالتدريج"], ["🍎", "التفاحة", "رغبة تتحقق"], ["🍇", "العنب", "خير متجمّع"], ["🌾", "السنبلة", "حصاد تعبك"], ["🫒", "الزيتون", "سلام وبركة"], ["🍞", "الخبز", "رزق حلال دائم"], ["🧂", "الملح", "عشرة ووفاء"], ["☕", "القهوة", "ضيف وحديث طويل"], ["🫖", "الإبريق", "جلسة أهل هانئة"], ["🍬", "الحلوى", "مناسبة حلوة"], ["🥛", "الحليب", "نية صافية"], ["🌶️", "الفلفل", "كلام حادّ، تمهّل"], ["⛰️", "الجبل", "همّة تغلب العقبة"], ["🏞️", "النهر", "أمورك تجري بيسر"], ["🌳", "الشجرة", "سند وظلّ"], ["🌱", "البذرة", "مشروع في أوله"], ["🍂", "ورق الخريف", "صفحة تُطوى"], ["⚡", "البرق", "خبر مفاجئ"], ["❄️", "الثلج", "برود في علاقة يذيبه السؤال"], ["🌅", "الفجر", "انتهاء ليل طويل"], ["🌫️", "الضباب", "لا تقرّر قبل أن تتضح الصورة"], ["👑", "التاج", "رفعة ومقام"], ["👗", "الفستان", "استعداد لمناسبة"], ["👞", "الحذاء", "مشوار وسعي"], ["🧣", "الشال", "ستر وحشمة"], ["🧵", "الخيط", "صلة تحتاج من يصلها"], ["🪡", "الإبرة", "إصلاح ما انقطع"], ["✂️", "المقص", "قطع أمر يؤذيك"], ["🔒", "القفل", "أمر مغلق إلى حين"], ["🪜", "السلّم", "ترقٍّ درجة درجة"], ["⚓", "المرساة", "ثبات بعد تنقّل"], ["⛵", "المركب", "انتقال من حال إلى حال"], ["🌉", "الجسر", "وساطة خير"], ["⛺", "الخيمة", "إقامة مؤقتة"], ["🕌", "المسجد", "طمأنينة وزيارة مباركة"], ["📖", "الكتاب", "علم ينفعك"], ["✒️", "القلم", "توقيع أو عقد"], ["🗞️", "الخبر", "حديث ينتشر"], ["🔔", "الجرس", "تنبيه لا تهمله"], ["🧭", "البوصلة", "وجهتك تتضح"], ["🏆", "الكأس", "فوز وتكريم"], ["🎓", "التخرّج", "ثمرة سنوات"], ["🏦", "المصرف", "معاملة مالية"], ["🧾", "الدَّين", "حقّ يُسدَّد"], ["🤰", "الحامل", "خبر ينتظره البيت"], ["🧓", "الشيخ", "رأي راجح"], ["👭", "الصديقة", "من يحفظ سرّك"], ["👥", "الغرباء", "معارف جدد"], ["🤫", "الكتمان", "لا تعلن أمرك الآن"], ["🤲", "الدعاء", "أمنية قريبة الإجابة"]];
+const ADV=["ابدأ يومك بالبسملة.","لا تستعجل الحكم على أحد.","اكتب ما تريد لتراه أوضح.","اعفُ لترتاح.","خفّف العتب.","اسأل عن جارك.","قدّم نفسك على ظنون الناس.","الكلمة الطيبة صدقة.","لا تؤجّل عمل اليوم.","نم مبكراً وفكّر صباحاً.","احفظ سرّ من ائتمنك.","امشِ قليلاً وصفِّ بالك.","تصدّق ولو بالقليل.","صِلْ رحماً انقطع.","لا تحكِ خطتك قبل أن تتم.","خذ نفساً قبل أن تردّ.","الصبر مفتاح الفرج.","استشر من تثق بعقله.","اشكر على الموجود يأتِك المزيد.","النية الصافية تسهّل الدرب.","اعقلها وتوكّل.","لا تبِت وفي قلبك زعل."];
+function shell(open){return `<img src="${open?'front':'back'}.png" alt="">`}
+let cat=Object.keys(CATS)[0],busy=false;
+Object.keys(CATS).forEach((k,i)=>{const b=document.createElement('button');b.textContent=k;if(!i)b.className='on';b.onclick=()=>{cat=k;document.querySelectorAll('#cats button').forEach(x=>x.className=x===b?'on':'')};$('#cats').append(b)});
+const mat=$('#mat'),shells=[],toks=[];
+for(let i=0;i<5;i++){const e=document.createElement('div');e.className='it';e.style.width='12%';e.innerHTML=shell(i%2);mat.append(e);shells.push(e);const a=i*Math.PI*2/5;place(e,50+27*Math.cos(a),50+27*Math.sin(a),i*40+90)}
+for(let i=0;i<5;i++){const e=document.createElement('button');e.className='it tk';e.hidden=true;mat.append(e);toks.push(e)}
+function place(e,x,y,r){e.style.left=x+'%';e.style.top=y+'%';e.style.transform=`translate(-50%,-50%) rotate(${r}deg)`}
+function spot(used){let x,y,n=0;do{const a=Math.random()*6.283,r=Math.sqrt(Math.random())*39;x=50+r*Math.cos(a);y=50+r*Math.sin(a)}while(used.some(p=>Math.hypot(p.x-x,p.y-y)<11)&&++n<60);used.push({x,y});return{x,y}}
+function patterns(p){const d=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),f=[];
+if(p.some(a=>p.every(b=>a===b||d(a,b)>22)))f.push('lone');
+if(p.some(a=>p.some(b=>a!==b&&d(a,b)<14)))f.push('pair');
+if(p.some(a=>p.filter(b=>d(a,b)<22).length>=3))f.push('heap');
+if(p.some(a=>p.filter(b=>Math.abs(a.y-b.y)<6).length>=3||p.filter(b=>Math.abs(a.x-b.x)<6).length>=3))f.push('line');
+if(p.some(a=>Math.hypot(a.x-50,a.y-50)<10))f.push('center');
+if(p.filter(a=>Math.hypot(a.x-50,a.y-50)>29).length>=3)f.push('edge');
+return f.sort(()=>Math.random()-.5).slice(0,2)}
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=R(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+let bags={};try{bags=JSON.parse(localStorage.getItem('wadaBags')||'{}')||{}}catch(e){}
+function draw(key,len,n=1){let b=bags[key]||[];const out=[];while(out.length<n){if(!b.length)b=shuf([...Array(len).keys()].filter(i=>!out.includes(i)));out.push(b.shift())}bags[key]=b;try{localStorage.setItem('wadaBags',JSON.stringify(bags))}catch(e){}return out}
+const next=(key,a)=>a[draw(key,a.length)[0]];
+const card=(c,t,b)=>`<div class="card" style="--c:${c}"><h3>${t}</h3><p>${b}</p></div>`;
+const load=()=>{try{return JSON.parse(localStorage.getItem('wada')||'[]')}catch(e){return[]}};
+let mem=load();
+function history_(){$('#hist').innerHTML=mem.length?mem.map(h=>card('#7b1fa2',h.c+' — '+h.d,h.t)).join(''):card('#7b1fa2','لا توجد قراءات بعد','ارمِ الودع أولاً.')}
+$('#go').onclick=()=>{if(busy)return;busy=true;$('#out').innerHTML='';navigator.vibrate&&navigator.vibrate([60,50,60,50,100]);
+const used=[],pos=[];let open=0;
+$('#out').hidden=true;$('#wait').hidden=false;$('#wait').textContent='…';toks.forEach(e=>e.hidden=true);$('#hint').textContent='…';shells.forEach(e=>{e.style.opacity=1;place(e,50,50,R(720))});
+setTimeout(()=>{shells.forEach(e=>{const o=Math.random()<.5;if(o)open++;e.innerHTML=shell(o);const s=spot(used);pos.push(s);place(e,s.x,s.y,R(360))});
+const chosen=draw('tok',TOK.length,5).map(i=>TOK[i]);
+const spots=[];const inHome=Math.random()<.6;
+toks.forEach((e,i)=>{let p;if(i===0&&inHome)p={x:50,y:65};else{let n=0;do{const a=Math.random()*6.283,r=24+Math.random()*14;p={x:50+r*Math.cos(a),y:50+r*Math.sin(a)}}while(spots.some(q=>Math.hypot(q.x-p.x,q.y-p.y)<19)&&++n<200)}
+spots.push(p);const t=chosen[i],home=Math.hypot(p.x-50,p.y-50)<22;e.textContent=t[0];e.setAttribute('aria-label',t[1]);
+e.onclick=()=>{toks.forEach(x=>x.classList.toggle('sel',x===e));$('#hint').innerHTML=`<b>${t[0]} ${t[1]}</b>${home?' — <em>داخل دائرة البيت</em>':''}<br>${t[2]}`};
+e.hidden=false;e.classList.remove('sel');place(e,p.x,p.y,0)});
+setTimeout(()=>{const c=COUNT[open],msg=next(cat,CATS[cat]);
+let h=card('#e91e63','🐚 '+c[0],next('n'+open,[c[1],...COUNT2[open]]))+card('#00897b',cat,msg);
+patterns(pos).forEach(k=>h+=card('#ff6d00',PAT[k][0],PAT[k][1]));
+h+=card('#c49000','💡 نصيحة الودّاعة',next('adv',ADV));
+$('#out').innerHTML=h;shells.forEach(e=>e.style.opacity=0);$('#hint').textContent='👆 اضغط على الرمز ليظهر تلميحه';$('#wait').hidden=true;$('#out').hidden=false;$('#side').scrollTop=0;mem.unshift({c:cat,d:new Date().toLocaleDateString('ar-IQ'),t:c[1]+' '+msg});mem=mem.slice(0,30);
+try{localStorage.setItem('wada',JSON.stringify(mem))}catch(e){}history_();busy=false;$('#stage').scrollIntoView({behavior:'smooth'})},900)},350)};
+$('#guide').innerHTML=card('#e91e63','عدد الودع المفتوح',COUNT.map((c,i)=>`<b>${c[0]}</b>: ${c[1]}`).join('<br>'))+card('#ff6d00','أشكال الطشّة',Object.values(PAT).map(p=>`<b>${p[0]}</b>: ${p[1]}`).join('<br>'))+card('#3949ab',`الرموز (${TOK.length})`,TOK.map(t=>`${t[0]} <b>${t[1]}</b>: ${t[2]}`).join('<br>'));
+history_();
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.className=x===b?'on':'');document.querySelectorAll('section').forEach(s=>s.className=s.id===b.dataset.p?'on':'');scrollTo(0,0)});
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
